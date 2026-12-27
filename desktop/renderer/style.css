@@ -1,0 +1,116 @@
+:root{--bg:#0a0606;--gold:#d3ae37;--bright:#e3be4a;--cream:#fffaee;--line:rgba(211,174,55,.4);--card:rgba(37,28,15,.55)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,#251c0f 0%,var(--bg) 65%);color:var(--cream);display:flex;flex-direction:column;align-items:center;padding:12px 24px;gap:8px;font-family:'Bodoni Moda',Georgia,serif;font-style:italic;overflow:hidden}
+header{width:100%;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+#brand{font-family:Anton,Impact,sans-serif;font-style:normal;color:var(--gold);letter-spacing:2px;font-size:18px}
+#title{flex:1;text-align:right;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font-family:Anton,Impact,sans-serif;font-size:11px;letter-spacing:2px;background:var(--bg);color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}
+button:hover:not(:disabled){background:#2a1e0c}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+/* The orb sits behind everything; the chat scrolls over it. */
+#orb{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;transition:opacity .5s}
+body.chatting #orb{opacity:.45}
+body.chatting.live #orb{opacity:.7}
+header,#log,#form,#model{position:relative;z-index:1}
+#log{flex:1;min-height:0;width:100%;overflow-y:auto;user-select:text;scrollbar-color:var(--line) transparent}
+.msg{width:100%;max-width:700px;margin:0 auto;padding:8px 4px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.55;text-shadow:0 0 6px var(--bg),0 0 12px var(--bg),0 1px 2px var(--bg)}
+.msg.user{display:flex;justify-content:flex-end}
+.msg.user span{max-width:80%;background:rgba(42,30,12,.88);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.msg.notice{font:11px Anton,Impact,sans-serif;font-style:normal;letter-spacing:2px;color:var(--gold);padding:2px 4px}
+.msg.error{color:#ff8a84}
+#form{width:100%;max-width:700px;display:flex;gap:8px}
+textarea{flex:1;resize:none;background:var(--card);color:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:italic 14px 'Bodoni Moda',Georgia,serif}
+#model{font-size:11px;opacity:.5}
+#approval{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(700px,calc(100% - 48px));background:#140e07;border:1px solid var(--gold);border-radius:14px;padding:16px;box-shadow:0 0 40px rgba(211,174,55,.25);z-index:2}
+#approval[hidden]{display:none}
+#approvalTitle{font-family:Anton,Impact,sans-serif;font-style:normal;color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+#approvalText{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px Consolas,monospace;font-style:normal;background:var(--bg);border-radius:6px;padding:10px;user-select:text}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+#allow{background:var(--gold);color:var(--bg)}
+#allow:hover:not(:disabled){background:var(--bright)}
+[hidden]{display:none!important}
+/* Sidebar: slides out when the pointer touches the left edge, and back when it leaves. */
+#edge{position:fixed;left:0;top:0;bottom:0;width:14px;z-index:3}
+#side{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:4;display:flex;flex-direction:column;gap:8px;padding:14px;background:#120c06;border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;overflow-y:auto}
+#side.open{transform:none;visibility:visible;transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.6)}
+#side h2{font:11px Anton,Impact,sans-serif;font-style:normal;letter-spacing:3px;color:var(--gold);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+#side ul{list-style:none;scrollbar-color:var(--line) transparent}
+#chats{flex:1;min-height:90px;overflow-y:auto}
+#skills{max-height:22vh;overflow-y:auto}
+#side li{display:flex;align-items:center;gap:4px}
+#side li button{font:italic 13px 'Bodoni Moda',Georgia,serif;letter-spacing:0;color:var(--cream);border-color:transparent;background:transparent;text-align:left;padding:5px 8px}
+#side li button.name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side li button.name.current{border-color:var(--line);background:#2a1e0c}
+#side li.empty{font-size:12px;opacity:.5;padding:4px 8px}
+#folder{font-size:12px;overflow-wrap:anywhere;opacity:.8;user-select:text}
+.row{display:flex;gap:6px}
+.row button{flex:1;padding:6px 4px}
+#menu{padding:2px 9px;font-size:13px}
+/* Activity lines: what Atlas did; click to open. */
+.step{width:100%;max-width:700px;margin:0 auto;padding:2px 4px;font-size:13px;text-shadow:0 0 8px var(--bg)}
+.step summary{cursor:pointer;list-style:none;color:rgba(255,250,238,.65);width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.step summary::-webkit-details-marker{display:none}
+.step summary::after{content:' ›';color:var(--gold)}
+.step[open] summary::after{content:' ⌄'}
+.step summary:hover{color:var(--cream)}
+.step.failed summary{color:#ff8a84}
+.step pre{font:12px Consolas,monospace;font-style:normal;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;background:rgba(10,6,6,.85);border-left:2px solid var(--line);padding:8px 10px;margin:6px 0;user-select:text}
+/* Editing your own message */
+.msg.user{flex-direction:column;align-items:flex-end;gap:2px}
+.edit{font-size:9px;padding:2px 8px;opacity:0;border-color:transparent;background:transparent}
+.msg.user:hover .edit,.edit:focus-visible{opacity:.9}
+.msg.user textarea{width:80%;flex:none;min-height:80px}
+.msg.user .row button{flex:none;padding:5px 12px}
+/* Right-hand panel */
+body.panel-open{padding-right:424px}
+body.panel-open #approval{left:calc((100% - 400px)/2);width:min(700px,calc(100% - 448px))}
+#panel{position:fixed;right:0;top:0;bottom:0;width:400px;z-index:2;display:flex;flex-direction:column;gap:8px;padding:12px;background:#120c06;border-left:1px solid var(--line)}
+#panel section{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:6px 4px}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+#tree{flex:1;min-height:90px;overflow:auto;font-size:13px}
+#tree summary{cursor:pointer;color:var(--bright);padding:2px 0}
+#tree .children{padding-left:14px;border-left:1px solid var(--line);margin-left:4px}
+#tree .file{display:block;width:100%;text-align:left;border-color:transparent;background:transparent;color:var(--cream);font:italic 13px 'Bodoni Moda',Georgia,serif;letter-spacing:0;padding:2px 4px}
+.empty{opacity:.5;font-size:12px;list-style:none}
+#previewName{font-size:12px;color:var(--gold);overflow-wrap:anywhere}
+#preview{flex:2;min-height:0;overflow:auto;font:12px Consolas,monospace;font-style:normal;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre;user-select:text}
+#terminal{flex:1;overflow:auto;background:#050303;border:1px solid var(--line);border-radius:6px;padding:8px;font:12px Consolas,monospace;font-style:normal;user-select:text}
+#terminal:empty::before{content:'Commands Atlas runs appear here.';opacity:.5}
+.run{margin-bottom:12px}
+.run .cwd{color:#8d7b52;overflow-wrap:anywhere}
+.run .command{color:var(--bright);white-space:pre-wrap;overflow-wrap:anywhere}
+.run pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.run .status{color:#8d7b52}
+#planList{list-style:none;overflow:auto;font-size:14px;line-height:1.7}
+#planList li.done{opacity:.55}
+#planList li.doing{color:var(--bright)}
+@media (max-width:900px){
+  body.panel-open{padding-right:24px}
+  #panel{width:min(400px,100%);top:52px}
+  body.panel-open #approval{left:50%;width:calc(100% - 48px)}
+  #approval{z-index:5}
+}
+/* Keep the orb centred in the chat area, not behind the panel. */
+body.panel-open #orb{transform:translateX(-200px)}
+@media (max-width:900px){body.panel-open #orb{transform:none}}
+/* Question form */
+#questions{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(700px,calc(100% - 48px));max-height:calc(100% - 90px);display:flex;flex-direction:column;gap:10px;background:#140e07;border:1px solid var(--gold);border-radius:14px;padding:16px;box-shadow:0 0 40px rgba(211,174,55,.25);z-index:5}
+#questionsTitle{font-family:Anton,Impact,sans-serif;font-style:normal;color:var(--gold);letter-spacing:3px}
+#questionsBody{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+#questions fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 12px 10px;min-width:0;flex:none}
+#questions legend{padding:0 6px;color:var(--bright)}
+#questions label{display:flex;gap:8px;align-items:baseline;padding:3px 0;cursor:pointer}
+#questions label input{accent-color:var(--gold);flex:none}
+#questions .own{width:100%;margin-top:6px;padding:6px 8px;background:var(--bg);color:var(--cream);border:1px solid var(--line);border-radius:6px;font:inherit}
+#questions .actions{display:flex;gap:8px;justify-content:flex-end}
+body.panel-open #questions{left:calc((100% - 400px)/2);width:min(700px,calc(100% - 448px))}
+@media (max-width:900px){body.panel-open #questions{left:50%;width:calc(100% - 48px)}}
+#questionsBody{scrollbar-color:var(--line) transparent;padding-right:6px}
+
+/* The lists and buttons must stay reachable in a short window. */
+#side { overflow-y: auto; }
+#chats { min-height: 4rem; }

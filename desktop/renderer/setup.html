@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'">
+<title>Atlas · Setup</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/anton/latin-400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/bodoni-moda/latin-400-italic.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body class="setup">
+<header><span id="brand">UZU_BUILDZ · ATLAS SETUP</span><span id="count"></span></header>
+<form id="wizard" novalidate>
+  <section data-step>
+    <h1>Welcome</h1>
+    <p>Atlas is an assistant that works with files, commands and the web on your computer. It asks before it changes anything. Setup takes a few minutes.</p>
+    <label>Language for replies<select name="language" id="language"></select></label>
+    <p class="hint">The buttons and menus are in English.</p>
+  </section>
+  <section data-step hidden>
+    <h1>Your AI model</h1>
+    <p>Atlas needs a key from an AI provider. The provider may charge you, has its own terms (including a minimum age) and receives what you send.</p>
+    <label>Provider<select name="provider" id="provider"></select></label>
+    <p class="hint" id="help"></p>
+    <label id="urlRow" hidden>Server address<input name="baseURL" type="url" placeholder="https://api.example.com/v1"></label>
+    <label>API key<input name="key" type="password" autocomplete="off" spellcheck="false"></label>
+    <label>Model<input name="model" id="model" list="models" autocomplete="off" spellcheck="false"></label>
+    <datalist id="models"></datalist>
+    <div class="row">
+      <button type="button" id="load">SHOW MODELS</button>
+      <button type="button" id="test">TEST KEY</button>
+    </div>
+    <p id="result" role="status"></p>
+    <p class="hint">The key is stored encrypted on this computer.</p>
+  </section>
+  <section data-step hidden>
+    <h1>About you</h1>
+    <p>All optional. This is sent to your AI provider with your messages.</p>
+    <label>Your name<input name="name" maxlength="80"></label>
+    <label>What should Atlas call you?<input name="callMe" maxlength="80"></label>
+    <label>What do you do?<input name="work" maxlength="200" placeholder="Student, developer, shop owner…"></label>
+    <label>Interests<input name="interests" maxlength="300"></label>
+  </section>
+  <section data-step hidden>
+    <h1>Your assistant</h1>
+    <label>Its name<input name="assistantName" maxlength="40" placeholder="Atlas"></label>
+    <label>What is it to you?<input name="role" maxlength="200" placeholder="Assistant, coding partner, tutor…"></label>
+    <label>How should it sound?<input name="tone" maxlength="200" placeholder="Formal, friendly, direct…"></label>
+    <label>How long should answers be?<input name="style" maxlength="200" placeholder="Short, detailed, step by step…"></label>
+  </section>
+  <section data-step hidden>
+    <h1>Workspace and extras</h1>
+    <p>Atlas reads and writes files inside this folder.</p>
+    <p class="path" id="folder"></p>
+    <div class="row"><button type="button" id="choose">CHOOSE ANOTHER FOLDER</button></div>
+    <label class="check"><input type="checkbox" id="browser">Let Atlas control a browser (Microsoft Edge). It asks before each action.</label>
+    <label>Web search key (optional, from tavily.com)<input name="searchKey" type="password" autocomplete="off"></label>
+  </section>
+  <p id="error" role="alert"></p>
+  <div class="actions">
+    <button type="button" id="cancel" hidden>CANCEL</button>
+    <button type="button" id="back">BACK</button>
+    <button id="next">NEXT</button>
+  </div>
+</form>
+<script src="setup.js"></script>
+</body>
+</html>

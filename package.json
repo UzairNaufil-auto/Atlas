@@ -1,0 +1,57 @@
+{
+  "name": "atlas",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Atlas - a personal assistant for Windows",
+  "type": "module",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "app": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@playwright/mcp": "0.0.88",
+    "dotenv": "^16.4.5",
+    "openai": "^4.77.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "UZU_BUILDZ",
+  "build": {
+    "appId": "com.uzubuildz.atlas",
+    "productName": "Atlas",
+    "asar": false,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**",
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Atlas-Setup-${version}.${ext}"
+    }
+  }
+}
