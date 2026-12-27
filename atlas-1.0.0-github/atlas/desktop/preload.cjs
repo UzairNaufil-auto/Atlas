@@ -1,0 +1,37 @@
+// The only bridge between the window and Atlas. The page gets these functions and
+// nothing else: no Node, no file system.
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('atlas', {
+  info: () => ipcRenderer.invoke('atlas:info'),
+  send: (text) => ipcRenderer.invoke('atlas:send', text),
+  edit: (index, text) => ipcRenderer.invoke('atlas:edit', index, text),
+  stop: () => ipcRenderer.invoke('atlas:stop'),
+  pickWorkspace: (useDefault) => ipcRenderer.invoke('atlas:pickWorkspace', useDefault),
+  skills: () => ipcRenderer.invoke('atlas:skills'),
+  addSkill: (folder) => ipcRenderer.invoke('atlas:addSkill', folder),
+  removeSkill: (name) => ipcRenderer.invoke('atlas:removeSkill', name),
+  openSkills: () => ipcRenderer.invoke('atlas:openSkills'),
+  list: (dir) => ipcRenderer.invoke('atlas:list', dir),
+  preview: (file) => ipcRenderer.invoke('atlas:preview', file),
+  openWorkspace: () => ipcRenderer.invoke('atlas:openWorkspace'),
+  undo: () => ipcRenderer.invoke('atlas:undo'),
+  mcp: () => ipcRenderer.invoke('atlas:mcp'),
+  mcpPlaywright: () => ipcRenderer.invoke('atlas:mcpPlaywright'),
+  mcpEdit: () => ipcRenderer.invoke('atlas:mcpEdit'),
+  mcpReload: () => ipcRenderer.invoke('atlas:mcpReload'),
+  mcpTrust: (name, on) => ipcRenderer.invoke('atlas:mcpTrust', name, on),
+  settings: () => ipcRenderer.invoke('atlas:settings'),
+  setupInfo: () => ipcRenderer.invoke('setup:info'),
+  setupTest: (form) => ipcRenderer.invoke('setup:test', form),
+  setupModels: (form) => ipcRenderer.invoke('setup:models', form),
+  setupFolder: () => ipcRenderer.invoke('setup:folder'),
+  setupSave: (form, addBrowser) => ipcRenderer.invoke('setup:save', form, addBrowser),
+  setupCancel: () => ipcRenderer.invoke('setup:cancel'),
+  newChat: () => ipcRenderer.invoke('atlas:new'),
+  chats: () => ipcRenderer.invoke('atlas:chats'),
+  resume: (file) => ipcRenderer.invoke('atlas:resume', file),
+  answer: (id, approved) => ipcRenderer.send('atlas:approval', { id, approved }),
+  answerForm: (id, answers) => ipcRenderer.send('atlas:answers', { id, answers }),
+  onEvent: (handler) => ipcRenderer.on('atlas:event', (_e, event) => handler(event)),
+});
