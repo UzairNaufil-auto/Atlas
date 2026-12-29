@@ -13,3 +13,6 @@ body.setup{overflow:auto}
 .row{display:flex;gap:8px}
 #error{color:#ff8a84;font-size:14px}
 #result{font-size:13px;overflow-wrap:anywhere}
+#models{width:100%;flex:none}
+#models[hidden]{display:none}
+#models option{padding:3px 4px}

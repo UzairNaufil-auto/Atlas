@@ -8,6 +8,14 @@
 
   const values = () => Object.fromEntries(new FormData(wizard));
   const option = (value, text) => Object.assign(document.createElement('option'), { value, textContent: text ?? value });
+  // A real list box, because the suggestion popup of an input does not scroll reliably.
+  let models = [];
+  function showModels(filter = '') {
+    const found = models.filter((m) => m.toLowerCase().includes(filter.trim().toLowerCase()));
+    $('models').replaceChildren(...found.map((m) => option(m)));
+    $('models').value = $('model').value; // highlights the current one, if listed
+    $('models').hidden = !models.length;
+  }
   const chosen = () => info.providers.find((p) => p.id === $('provider').value);
 
   function show(step) {
@@ -25,7 +33,8 @@
     $('help').textContent = p.help + (p.hasKey ? '. A key is already saved; leave the box empty to keep it.' : '');
     $('urlRow').hidden = p.id !== 'custom';
     if (!keepModel) $('model').value = p.model;
-    $('models').replaceChildren();
+    models = [];
+    showModels();
     $('result').textContent = '';
   }
 
@@ -49,13 +58,14 @@
   $('provider').addEventListener('change', () => providerChanged(false));
   $('test').addEventListener('click', () => ask($('test'), window.atlas.setupTest, () => 'The key and model work.'));
   $('load').addEventListener('click', () =>
-    ask($('load'), window.atlas.setupModels, ({ models }) => {
-      $('models').replaceChildren(...models.map((m) => option(m)));
-      $('model').value = '';
-      $('model').focus();
-      return `${models.length} models found. Start typing in the Model box to choose one.`;
+    ask($('load'), window.atlas.setupModels, (result) => {
+      models = result.models;
+      showModels();
+      return `${models.length} models found. Click one in the list, or type in the Model box to narrow it.`;
     })
   );
+  $('model').addEventListener('input', () => showModels($('model').value));
+  $('models').addEventListener('change', () => ($('model').value = $('models').value));
   $('choose').addEventListener('click', async () => {
     const result = await window.atlas.setupFolder();
     if (result.error) $('error').textContent = result.error;

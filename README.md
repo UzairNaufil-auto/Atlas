@@ -21,7 +21,7 @@ A personal AI agent for Windows, built from scratch, with a gold particle orb th
 
 ## Install (Windows 10 or 11, 64-bit)
 
-Download `Atlas-Setup-1.0.1.exe` from **Releases** and run it. As it is the latest release of Atlas with bug fixes in it. It is not code-signed, so Windows may warn you; continue only if you got it from this repository. A setup window then asks for your language, AI provider key, preferences and workspace folder.
+Download `Atlas-Setup-1.0.1.exe` from **Releases** and run it. It is not code-signed, so Windows may warn you; continue only if you got it from this repository. A setup window then asks for your language, AI provider key, preferences and workspace folder.
 
 You need your own API key. The provider's prices, terms and minimum age apply, and your messages are sent to it. Voice is not part of 1.0.0.
 

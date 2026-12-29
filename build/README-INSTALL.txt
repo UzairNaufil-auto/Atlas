@@ -1,8 +1,8 @@
-ATLAS 1.0.0
+ATLAS 1.0.1
 
 Install
 1. Extract this zip.
-2. Run Atlas-Setup-1.0.0.exe.
+2. Run Atlas-Setup-1.0.1.exe.
    The installer is not code-signed, so Windows may show "Windows protected your PC".
    Choose "More info", then "Run anyway", only if you got this file from a source you trust.
 3. Atlas starts with a setup window: language, AI provider and key, about you,

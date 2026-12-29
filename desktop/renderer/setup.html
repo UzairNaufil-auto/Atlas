@@ -26,8 +26,8 @@
     <p class="hint" id="help"></p>
     <label id="urlRow" hidden>Server address<input name="baseURL" type="url" placeholder="https://api.example.com/v1"></label>
     <label>API key<input name="key" type="password" autocomplete="off" spellcheck="false"></label>
-    <label>Model<input name="model" id="model" list="models" autocomplete="off" spellcheck="false"></label>
-    <datalist id="models"></datalist>
+    <label>Model<input name="model" id="model" autocomplete="off" spellcheck="false"></label>
+    <select id="models" size="8" aria-label="Available models" hidden></select>
     <div class="row">
       <button type="button" id="load">SHOW MODELS</button>
       <button type="button" id="test">TEST KEY</button>
